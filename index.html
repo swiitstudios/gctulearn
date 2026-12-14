@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Understand your GCTU lecture slides with AI summaries, guided teaching and tutorials.">
+  <meta name="theme-color" content="#0b4fc4">
+  <title>GCTU Learn - Learn your slides</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="learn.css">
+  <link rel="shortcut icon" href="https://gcturesource.com/logo.png" type="image/x-icon">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://gcturesource.com/">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span>GCTU <strong>Learn</strong></span>
+    </a>
+    <a class="back-link" href="https://gcturesource.com/">Back to GCTU Resource</a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <span class="eyebrow">YOUR STUDY PARTNER</span>
+      <h1>Make your slides make sense.</h1>
+      <p>Choose a lecture slide or upload one. Get a clear summary, learn it step by step, and ask questions as you go.</p>
+    </section>
+
+    <div class="workspace">
+      <aside class="source-panel">
+        <h2>1. Choose your material</h2>
+        <p class="hint">Use an approved slide from GCTU Resource, or upload a PDF or PowerPoint file from your device.</p>
+
+        <label for="library-search">Find a GCTU slide</label>
+        <input id="library-search" type="search" placeholder="Search course or title">
+        <label for="library-select">Available slides</label>
+        <select id="library-select" size="6" aria-label="Available GCTU slides">
+          <option value="">Loading slides...</option>
+        </select>
+        <button id="use-slide" class="button button-secondary" type="button">Use selected slide</button>
+
+        <div class="divider"><span>or upload your own</span></div>
+        <label class="upload-box" for="file-input">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <strong>Choose a PDF or PPTX</strong>
+          <span>Up to 25 MB. Your file is read in this browser and is not saved to the site.</span>
+        </label>
+        <input id="file-input" class="visually-hidden" type="file" accept=".pdf,.pptx,application/pdf,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+
+        <div id="source-status" class="source-status" role="status">No material selected yet.</div>
+        <p class="privacy-note">Text from your material is sent to Cloudflare's AI service to generate answers. Avoid uploading private or sensitive information.</p>
+      </aside>
+
+      <section class="lesson-panel" aria-labelledby="lesson-title">
+        <div class="lesson-heading">
+          <div>
+            <span class="step-label">2. Choose how to learn</span>
+            <h2 id="lesson-title">Your study space</h2>
+          </div>
+          <button id="clear-session" class="text-button" type="button">Start over</button>
+        </div>
+
+        <div class="mode-buttons" role="group" aria-label="Learning mode">
+          <button class="mode-button" type="button" data-mode="summary">Summarize</button>
+          <button class="mode-button" type="button" data-mode="teach">Teach me</button>
+          <button class="mode-button" type="button" data-mode="tutorial">Make a tutorial</button>
+        </div>
+        <p id="mode-help" class="mode-help">Get the main ideas, key terms, and takeaways in a concise summary.</p>
+
+        <div id="lesson-content" class="lesson-content">
+          <div class="welcome-state">
+            <div class="spark" aria-hidden="true">✦</div>
+            <h3>Ready when you are</h3>
+            <p>Choose a slide, then pick a learning mode. You can ask follow-up questions after your lesson is ready.</p>
+          </div>
+        </div>
+
+        <div id="chat-area" class="chat-area hidden">
+          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+          <form id="chat-form" class="chat-form">
+            <label class="visually-hidden" for="chat-input">Ask a follow-up question</label>
+            <textarea id="chat-input" rows="2" maxlength="1000" placeholder="Ask a follow-up question..." required></textarea>
+            <button id="chat-send" class="button" type="submit">Ask</button>
+          </form>
+          <p class="chat-disclaimer">AI can make mistakes. Check important details against your lecture material.</p>
+        </div>
+      </section>
+    </div>
+
+    <p class="site-note">GCTU Learn is a study aid, not a replacement for your lecturers or course materials.</p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://gcturesource.com/js/config.js"></script>
+  <script src="learn.js"></script>
+</body>
+</html>
